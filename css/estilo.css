@@ -163,6 +163,30 @@ p { margin: 0 0 1em; }
 .caja h3 { margin-bottom: 8px; }
 .caja p { color: var(--piedra); font-size: .92rem; }
 .caja .boton { width: 100%; text-align: center; margin-top: 10px; }
+/* Cuestionario de financiamiento directo */
+#bloque-financiamiento { scroll-margin-top: 110px; }
+.form-fin { background: var(--huevo); padding: 32px; }
+.form-fin fieldset { border: 0; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; align-items: start; }
+.form-fin legend { font-family: var(--serif); font-size: 1.3rem; color: var(--bronce-oscuro); padding: 0; margin-bottom: 14px; }
+.form-fin label { display: block; font-size: .88rem; color: var(--carbon); }
+.form-fin label > span:first-child { display: block; margin-bottom: 6px; }
+.form-fin .ancho { grid-column: 1 / -1; }
+.form-fin input, .form-fin select, .form-fin textarea { width: 100%; font: 400 1rem/1.4 var(--sans); color: var(--carbon); background: var(--blanco); border: 1px solid var(--manta-oscura); border-radius: 0; padding: 12px 14px; }
+.form-fin select { height: 48px; }
+.form-fin input:focus, .form-fin select:focus, .form-fin textarea:focus { outline: 2px solid var(--bronce); outline-offset: 0; border-color: var(--bronce); }
+.form-fin .monto { position: relative; display: block; }
+.form-fin .monto i { position: absolute; left: 14px; top: 12px; font-style: normal; color: var(--piedra); }
+.form-fin .monto input { padding-left: 30px; }
+.form-fin small { display: block; min-height: 1.4em; margin-top: 4px; color: var(--piedra); }
+.form-fin .mal { border-color: #a4372b; }
+.fin-resumen { background: var(--blanco); border-left: 3px solid var(--bronce); padding: 14px 18px; margin: 0 0 24px; font-size: .95rem; }
+.fin-aviso { font-size: .88rem; color: var(--carbon); }
+.fin-aviso strong { font-weight: 500; }
+.fin-error { color: #a4372b; font-size: .9rem; }
+.fin-botones { display: flex; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
+.fin-privacidad { font-size: .78rem; color: var(--piedra); margin: 0; }
+.enlace-fin { display: block; text-align: center; margin-top: 18px; font-size: .85rem; color: var(--bronce-oscuro); text-decoration: underline; text-underline-offset: 4px; }
+.enlace-fin[hidden] { display: none; }
 #mapa { height: 320px; margin-top: 16px; background: var(--manta); }
 .volver { display: inline-block; margin: 24px 0 0; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--bronce); }
 
@@ -195,4 +219,7 @@ p { margin: 0 0 1em; }
   .nav { width: 100%; justify-content: space-between; gap: 10px; font-size: .7rem; letter-spacing: .1em; }
   .nav a { padding: 4px 0; }
   .nav .idioma { padding: 3px 8px; font-size: .66rem; }
+  .form-fin { padding: 22px 18px; }
+  .form-fin fieldset { grid-template-columns: 1fr; gap: 14px; }
+  .fin-botones .boton { width: 100%; }
 }

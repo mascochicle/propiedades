@@ -47,6 +47,33 @@ const T = {
     "wa.avisar": (t, c) => `Hola, me interesa "${t}" (${c}). ¿Me avisan cuando esté disponible?`,
     "wa.visita": (t, c) => `Hola, me interesa "${t}" (${c}). ¿Podemos agendar una visita?`,
     "fotos.todas": (n) => `Ver las ${n} fotos`,
+    "fin.h2": "Financiamiento directo",
+    "fin.p": "Podemos estudiar una compra en pagos a un plazo de hasta 12 meses, directo con el propietario. Cuéntanos qué se te acomoda y te enviamos una propuesta.",
+    "fin.pagos": "Lo que podrías pagar",
+    "fin.enganche": "Enganche",
+    "fin.mensual": "Pago mensual",
+    "fin.final": "Pago final, al mes 12",
+    "fin.origen": "¿De dónde saldría el pago final?",
+    "fin.cuando": "¿Cuándo te gustaría comprar?",
+    "fin.datos": "Tus datos",
+    "fin.nombre": "Nombre",
+    "fin.correo": "Correo",
+    "fin.tel": "WhatsApp o teléfono",
+    "fin.coment": "Comentarios (opcional)",
+    "fin.tentativo.t": "Es un ejercicio tentativo.",
+    "fin.tentativo": "No es una oferta de crédito ni compromete a ninguna de las partes. Cada propuesta está sujeta a evaluación, y el esquema definitivo se prepara y se firma ante notario.",
+    "fin.enviar.w": "Enviar por WhatsApp",
+    "fin.enviar.c": "Enviar por correo",
+    "fin.priv": "Este sitio no guarda tus respuestas: se envían desde tu propio WhatsApp o correo a Sastal Propiedades, que las usa solo para preparar tu propuesta. Para que las borremos, escríbenos a contacto@sastal.mx.",
+    "fin.ir": "Ver financiamiento directo",
+    "fin.falta": "Revisa los campos marcados.",
+    "fin.elige": "Elige una opción",
+    "fin.origenes": ["Venta de otra propiedad", "Crédito bancario", "Ahorros o inversiones", "Otro", "Todavía no lo sé"],
+    "fin.cuandos": ["Lo antes posible", "En 1 a 3 meses", "En 3 a 6 meses", "Más adelante"],
+    "fin.pct": (n) => `${n} % del precio`,
+    "fin.cubre": (pre) => `Con esto cubrirías el precio completo: ${pre}.`,
+    "fin.resta": (tot, pre, r) => `Con esto cubrirías ${tot} de ${pre}. Faltarían ${r}; envíalo de todos modos y vemos opciones.`,
+    "fin.msg": (x) => `Hola, me interesa el financiamiento directo de "${x.titulo}" (${x.precio}).\n\nEnganche: ${x.enganche}\nPago mensual: ${x.mensual}\nPago final (mes 12): ${x.final}\nOrigen del pago final: ${x.origen}\nCuándo: ${x.cuando}\n\nNombre: ${x.nombre}\nCorreo: ${x.correo}\nTeléfono: ${x.tel}${x.coment ? `\nComentarios: ${x.coment}` : ""}\n\nEntiendo que es tentativo y que el esquema final se prepara con el notario.`,
     "idioma": "EN",
   },
   en: {
@@ -83,6 +110,33 @@ const T = {
     "wa.avisar": (t, c) => `Hello, I'm interested in "${t}" (${c}). Can you let me know when it becomes available?`,
     "wa.visita": (t, c) => `Hello, I'm interested in "${t}" (${c}). Can we schedule a visit?`,
     "fotos.todas": (n) => `See all ${n} photos`,
+    "fin.h2": "Owner financing",
+    "fin.p": "We can consider a purchase in installments over up to 12 months, directly with the owner. Tell us what works for you and we'll send you a proposal.",
+    "fin.pagos": "What you could pay",
+    "fin.enganche": "Down payment (MXN)",
+    "fin.mensual": "Monthly payment (MXN)",
+    "fin.final": "Final payment at month 12 (MXN)",
+    "fin.origen": "Where would the final payment come from?",
+    "fin.cuando": "When would you like to buy?",
+    "fin.datos": "Your details",
+    "fin.nombre": "Name",
+    "fin.correo": "Email",
+    "fin.tel": "WhatsApp or phone",
+    "fin.coment": "Comments (optional)",
+    "fin.tentativo.t": "This is a tentative exercise.",
+    "fin.tentativo": "It is not a credit offer and does not bind either party. Every proposal is subject to review, and the final terms are prepared and signed before a Mexican notary public.",
+    "fin.enviar.w": "Send by WhatsApp",
+    "fin.enviar.c": "Send by email",
+    "fin.priv": "This site does not store your answers: they are sent from your own WhatsApp or email to Sastal Propiedades, which uses them only to prepare your proposal. To have them deleted, write to contacto@sastal.mx.",
+    "fin.ir": "See owner financing",
+    "fin.falta": "Please check the highlighted fields.",
+    "fin.elige": "Choose an option",
+    "fin.origenes": ["Sale of another property", "Bank loan", "Savings or investments", "Other", "Not sure yet"],
+    "fin.cuandos": ["As soon as possible", "In 1 to 3 months", "In 3 to 6 months", "Later"],
+    "fin.pct": (n) => `${n}% of the price`,
+    "fin.cubre": (pre) => `This would cover the full price: ${pre}.`,
+    "fin.resta": (tot, pre, r) => `This would cover ${tot} of ${pre}. ${r} would remain; send it anyway and we'll look at options.`,
+    "fin.msg": (x) => `Hello, I'm interested in owner financing for "${x.titulo}" (${x.precio}).\n\nDown payment: ${x.enganche}\nMonthly payment: ${x.mensual}\nFinal payment (month 12): ${x.final}\nSource of final payment: ${x.origen}\nWhen: ${x.cuando}\n\nName: ${x.nombre}\nEmail: ${x.correo}\nPhone: ${x.tel}${x.coment ? `\nComments: ${x.coment}` : ""}\n\nI understand this is tentative and the final terms are prepared with the notary.`,
     "idioma": "ES",
   },
 };
@@ -190,6 +244,55 @@ function pintarCatalogo(d) {
   });
 }
 
+// Cuestionario de financiamiento directo (propiedades con "financiamiento": true). No hay servidor:
+// arma el mensaje y abre el WhatsApp o el correo de la persona, que decide si lo envía.
+function pintarFinanciamiento(p, sitio, titulo) {
+  if (!p.financiamiento || p.operacion !== "venta" || !p.precio) return;
+  const MESES = 11; // pagos mensuales antes del pago final del mes 12
+  const f = document.getElementById("form-fin");
+  const pesos = (n) => "$" + Math.round(n).toLocaleString("es-MX") + " MXN";
+  const num = (k) => Number(f.elements[k].value.replace(/\D/g, "")) || 0;
+  const llenar = (id, ops) => {
+    const s = document.getElementById(id);
+    s.add(new Option(t("fin.elige"), ""));
+    ops.forEach((o) => s.add(new Option(o, o)));
+    s.required = true;
+  };
+  llenar("fin-origen", t("fin.origenes"));
+  llenar("fin-cuando", t("fin.cuandos"));
+  const resumir = () => {
+    const eng = num("enganche"), tot = eng + num("mensual") * MESES + num("final");
+    document.getElementById("fin-porcentaje").textContent = eng ? t("fin.pct", Math.round(eng / p.precio * 100)) : "";
+    const r = document.getElementById("fin-resumen");
+    r.hidden = !(eng && num("mensual"));
+    r.textContent = tot >= p.precio ? t("fin.cubre", pesos(p.precio)) : t("fin.resta", pesos(tot), pesos(p.precio), pesos(p.precio - tot));
+  };
+  ["enganche", "mensual", "final"].forEach((k) => f.elements[k].addEventListener("input", (e) => {
+    const n = e.target.value.replace(/\D/g, "").slice(0, 9);
+    e.target.value = n ? Number(n).toLocaleString("es-MX") : "";
+    resumir();
+  }));
+  const valido = (el) => el.checkValidity() && !(el.required && !el.value.trim()) && !(["enganche", "mensual"].includes(el.name) && !num(el.name));
+  f.addEventListener("input", (e) => { if (valido(e.target)) e.target.classList.remove("mal"); });
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const campos = [...f.elements].filter((el) => el.name);
+    const malos = campos.filter((el) => { const m = !valido(el); el.classList.toggle("mal", m); el.setAttribute("aria-invalid", m); return m; });
+    const err = document.getElementById("fin-error");
+    err.hidden = !malos.length;
+    if (malos.length) { err.textContent = t("fin.falta"); malos[0].focus(); return; }
+    const v = (k) => f.elements[k].value.trim();
+    const msg = t("fin.msg", {
+      titulo, precio: pesos(p.precio), enganche: pesos(num("enganche")), mensual: pesos(num("mensual")), final: pesos(num("final")),
+      origen: v("origen"), cuando: v("cuando"), nombre: v("nombre"), correo: v("correo"), tel: v("tel"), coment: v("coment"),
+    });
+    if (e.submitter && e.submitter.value === "correo") location.href = `mailto:${sitio.correo}?subject=${encodeURIComponent(t("fin.h2") + " · " + titulo)}&body=${encodeURIComponent(msg)}`;
+    else window.open(linkWhats(sitio, msg), "_blank", "noopener");
+  });
+  document.getElementById("bloque-financiamiento").hidden = false;
+  document.getElementById("ir-fin").hidden = false;
+}
+
 function pintarFicha(d) {
   const clave = new URLSearchParams(location.search).get("clave");
   const p = d.propiedades.find((x) => x.clave === clave) || d.propiedades[0];
@@ -230,6 +333,7 @@ function pintarFicha(d) {
     document.getElementById("condiciones").innerHTML = cond.map((c) => `<li>${c}</li>`).join("");
     document.getElementById("bloque-condiciones").hidden = false;
   }
+  pintarFinanciamiento(p, d.sitio, titulo);
   const est = estadoInfo(p);
   const banda = document.getElementById("estado");
   if (est) {
