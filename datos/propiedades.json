@@ -291,6 +291,7 @@
     },
     {
       "clave": "casa-lomas",
+      "financiamiento": true,
       "titulo": "Residencia de tres niveles en esquina, Lomas de las Flores",
       "operacion": "venta",
       "tipo": "casa",

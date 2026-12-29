@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="css/estilo.css?v=8">
+  <link rel="stylesheet" href="css/estilo.css?v=9">
 </head>
 <body>
 
@@ -46,6 +46,39 @@
       <h2 data-i18n="ficha.condiciones">Condiciones</h2>
       <ul class="amenidades" id="condiciones"></ul>
     </section>
+    <section id="bloque-financiamiento" hidden>
+      <h2 data-i18n="fin.h2">Financiamiento directo</h2>
+      <p class="texto" data-i18n="fin.p"></p>
+      <form id="form-fin" class="form-fin" novalidate>
+        <fieldset>
+          <legend data-i18n="fin.pagos"></legend>
+          <label><span data-i18n="fin.enganche"></span>
+            <span class="monto"><i>$</i><input name="enganche" inputmode="numeric" autocomplete="off" required></span>
+            <small id="fin-porcentaje"></small></label>
+          <label><span data-i18n="fin.mensual"></span>
+            <span class="monto"><i>$</i><input name="mensual" inputmode="numeric" autocomplete="off" required></span></label>
+          <label><span data-i18n="fin.final"></span>
+            <span class="monto"><i>$</i><input name="final" inputmode="numeric" autocomplete="off"></span></label>
+          <label><span data-i18n="fin.origen"></span><select name="origen" id="fin-origen"></select></label>
+          <label><span data-i18n="fin.cuando"></span><select name="cuando" id="fin-cuando"></select></label>
+        </fieldset>
+        <p class="fin-resumen" id="fin-resumen" aria-live="polite" hidden></p>
+        <fieldset>
+          <legend data-i18n="fin.datos"></legend>
+          <label><span data-i18n="fin.nombre"></span><input name="nombre" autocomplete="name" maxlength="80" required></label>
+          <label><span data-i18n="fin.correo"></span><input name="correo" type="email" autocomplete="email" maxlength="120" required></label>
+          <label><span data-i18n="fin.tel"></span><input name="tel" type="tel" autocomplete="tel" maxlength="25" required></label>
+          <label class="ancho"><span data-i18n="fin.coment"></span><textarea name="coment" rows="3" maxlength="500"></textarea></label>
+        </fieldset>
+        <p class="fin-aviso"><strong data-i18n="fin.tentativo.t"></strong> <span data-i18n="fin.tentativo"></span></p>
+        <p class="fin-error" id="fin-error" role="alert" hidden></p>
+        <div class="fin-botones">
+          <button type="submit" class="boton solido" value="whats" data-i18n="fin.enviar.w"></button>
+          <button type="submit" class="boton" value="correo" data-i18n="fin.enviar.c"></button>
+        </div>
+        <p class="fin-privacidad" data-i18n="fin.priv"></p>
+      </form>
+    </section>
     <section id="bloque-bitacora" hidden>
       <h2 data-i18n="ficha.avances">Avances</h2>
       <div id="bitacora"></div>
@@ -68,6 +101,7 @@
       <p data-i18n="ficha.visitar.p">Escríbenos y coordinamos una visita acompañada, sin compromiso.</p>
       <a class="boton solido" id="whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
       <a class="boton" id="correo" href="#" data-i18n="correo">Correo</a>
+      <a class="enlace-fin" id="ir-fin" href="#bloque-financiamiento" data-i18n="fin.ir" hidden></a>
     </div>
   </aside>
 </main>
@@ -87,6 +121,6 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
